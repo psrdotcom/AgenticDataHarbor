@@ -1,0 +1,92 @@
+# Application Configuration
+app:
+  name: "DBMigration"
+  version: "1.0.0"
+  log_level: "INFO"
+
+# Google Cloud & Vertex AI
+google_cloud:
+  project_id: "${GOOGLE_CLOUD_PROJECT}"
+  region: "${GOOGLE_CLOUD_REGION:us-central1}"
+  vertex_ai_location: "${VERTEX_AI_LOCATION:us-central1}"
+
+# Model Configuration
+models:
+  gemini:
+    model_name: "${GEMINI_MODEL:gemini-1.5-pro}"
+    temperature: 0.7
+    max_output_tokens: 8192
+    top_p: 0.95
+    top_k: 40
+
+# Agent Configuration
+agents:
+  schema_agent:
+    name: "SchemaAgent"
+    model: "gemini-1.5-pro"
+    temperature: 0.3
+    system_instruction: "You are a database schema migration expert specializing in Oracle to PostgreSQL conversions."
+  
+  data_agent:
+    name: "DataAgent"
+    model: "gemini-1.5-pro"
+    temperature: 0.2
+    system_instruction: "You are a data migration specialist focused on accurate and efficient data transfer."
+  
+  validation_agent:
+    name: "ValidationAgent"
+    model: "gemini-1.5-pro"
+    temperature: 0.1
+    system_instruction: "You are a quality assurance expert for database migrations, performing thorough validation checks."
+  
+  query_agent:
+    name: "QueryAgent"
+    model: "gemini-1.5-pro"
+    temperature: 0.4
+    system_instruction: "You are an SQL expert specializing in converting Oracle SQL to PostgreSQL."
+  
+  router_agent:
+    name: "AgentRouter"
+    model: "gemini-1.5-pro"
+    temperature: 0.5
+    system_instruction: "You are an intelligent task router that delegates migration tasks to specialized agents."
+
+# Database Configuration
+databases:
+  oracle:
+    host: "${ORACLE_HOST:localhost}"
+    port: ${ORACLE_PORT:1521}
+    service_name: "${ORACLE_SERVICE_NAME:XE}"
+    user: "${ORACLE_USER}"
+    password: "${ORACLE_PASSWORD}"
+    encoding: "UTF-8"
+  
+  postgresql:
+    host: "${POSTGRES_HOST:localhost}"
+    port: ${POSTGRES_PORT:5432}
+    database: "${POSTGRES_DB:migrated_db}"
+    user: "${POSTGRES_USER}"
+    password: "${POSTGRES_PASSWORD}"
+
+# Migration Settings
+migration:
+  batch_size: ${BATCH_SIZE:1000}
+  max_workers: ${MAX_WORKERS:4}
+  enable_validation: ${ENABLE_VALIDATION:true}
+  validation_sample_size: 100
+  retry_attempts: 3
+  retry_delay: 2
+
+# Logging Configuration
+logging:
+  level: "${LOG_LEVEL:INFO}"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "${LOG_FILE:logs/migration.log}"
+  console: true
+
+# Feature Flags
+features:
+  enable_llm_routing: ${ENABLE_LLM_ROUTING:true}
+  enable_natural_language: ${ENABLE_NATURAL_LANGUAGE:true}
+  enable_parallel_migration: true
+  enable_incremental_migration: false
